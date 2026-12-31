@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Habiba Api ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Poppins,sans-serif;color:white;
+ background:linear-gradient(-45deg,#160721,#431044,#83265d,#20103c);
+ background-size:400% 400%;
+ animation:bg 13s ease infinite;
+ min-height:100vh;overflow-x:hidden;
+}
+@keyframes bg{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+#stars,#fireworks{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;
+}
+#stars{z-index:0}
+#fireworks{z-index:5}
+.aurora{
+ position:fixed;width:280px;height:280px;border-radius:50%;
+ filter:blur(100px);opacity:.3;pointer-events:none;
+ background:#ff59b5;top:10%;left:-100px;
+ animation:aurora 10s ease-in-out infinite alternate;
+}
+.aurora.two{background:#9270ff;left:auto;right:-100px;top:60%}
+@keyframes aurora{to{transform:translate(180px,130px) scale(1.5)}}
+#app{position:relative;z-index:2;min-height:100vh}
+.page{
+ display:none;min-height:100vh;padding:55px 17px 110px;
+ text-align:center;align-items:center;flex-direction:column;
+ justify-content:center;animation:pageIn .8s ease both;
+}
+.page.active{display:flex}
+@keyframes pageIn{
+ from{opacity:0;transform:translateX(35px) scale(.98)}
+ to{opacity:1;transform:translateX(0) scale(1)}
+}
+h1,h2{font-family:"Playfair Display",serif}
+h1{
+ font-size:clamp(38px,9vw,75px);
+ color:#ffe1f1;text-shadow:0 0 15px #ff67b9,0 0 40px #ff67b9;
+ animation:floatTitle 3s ease-in-out infinite;
+}
+@keyframes floatTitle{50%{transform:translateY(-10px)}}
+h2{font-size:clamp(26px,6vw,36px);color:#ffd2e9;margin-bottom:20px}
+p{font-size:15px;line-height:1.9}
+.eyebrow{color:#ffd3e8;letter-spacing:3px;font-size:11px;margin-bottom:20px}
+.card{
+ width:min(650px,100%);padding:28px 22px;margin:20px auto;
+ border:1px solid #ffffff3d;border-radius:25px;
+ background:#ffffff12;backdrop-filter:blur(14px);
+ box-shadow:0 0 30px #ff5caa25;
+}
+button{
+ padding:13px 24px;margin:12px 5px;border:1px solid #ffffff55;
+ border-radius:35px;background:linear-gradient(45deg,#f64f9d,#9d63ed);
+ color:white;font-size:14px;font-weight:600;
+ cursor:pointer;box-shadow:0 0 20px #ff5caa55;transition:.3s;
+}
+button:hover{transform:scale(1.07);box-shadow:0 0 30px #ff8ac9}
+button:active{transform:scale(.96)}
+.small{font-size:12px;opacity:.7;margin-top:14px}
+.nav{
+ position:fixed;bottom:0;left:0;width:100%;z-index:10;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:12px 14px;background:#16071edb;
+ backdrop-filter:blur(15px);border-top:1px solid #ffffff20;
+}
+.nav button{margin:0;padding:11px 17px}
+#pageNumber{font-size:12px;color:#ffd8ee}
+.countdown{font-size:17px;color:#ffe2f2;margin:25px 0}
+.heart{
+ position:fixed;bottom:-50px;z-index:1;
+ pointer-events:none;animation:rise var(--speed) linear forwards;
+}
+@keyframes rise{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.9}
+ 100%{transform:translateY(-110vh) rotate(400deg);opacity:0}
+}
+
+/* Page 2 timeline */
+.timeline{max-width:500px;text-align:left;margin:auto}
+.timeitem{
+ border-left:2px solid #ff83bd;padding:5px 0 22px 20px;
+ margin-left:10px;position:relative;
+}
+.timeitem:before{
+ content:"♥";position:absolute;left:-11px;top:0;
+ color:#ff9dce;background:#4b174a;border-radius:50%;
+ padding:2px 4px;font-size:12px;
+}
+
+/* Envelope */
+.envelope{
+ width:250px;height:160px;margin:35px auto;
+ position:relative;background:#e9579e;border-radius:7px;
+ cursor:pointer;box-shadow:0 0 35px #ff71b8;
+}
+.flap{
+ position:absolute;inset:0;background:#ffc0df;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;transition:transform .9s;z-index:4;
+}
+.front{
+ position:absolute;inset:0;
+ background:linear-gradient(145deg,#ffb1d9,#d94b91);
+ clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+ z-index:3;border-radius:7px;
+}
+.seal{
+ position:absolute;top:62px;left:calc(50% - 19px);
+ font-size:37px;z-index:5;transition:.5s;
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0;transform:scale(0)}
+.letter{
+ display:none;background:#fff0f8;color:#59203f;
+ width:min(650px,100%);padding:25px 20px;border-radius:20px;
+ line-height:1.9;animation:letter .9s ease both;
+}
+.letter h2{color:#a62c70}
+@keyframes letter{
+ from{opacity:0;transform:translateY(50px) scale(.85)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.poetry{font-style:italic;color:#a52d6d;margin:20px 0}
+
+/* Gift */
+.gift{
+ font-size:100px;cursor:pointer;display:inline-block;
+ animation:giftFloat 2s ease-in-out infinite;
+ filter:drop-shadow(0 0 20px #ff87c8);
+}
+@keyframes giftFloat{50%{transform:translateY(-15px) rotate(5deg)}}
+#giftMessage{display:none;animation:letter .8s ease}
+
+/* Compliments */
+.compliment{
+ font-family:"Playfair Display",serif;
+ font-size:23px;min-height:100px;
+ display:flex;align-items:center;justify-content:center;
+ color:#ffe2f1;
+}
+.wishlist{max-width:550px;margin:auto;text-align:left}
+.wishlist p{padding:10px;margin:7px 0;background:#ffffff0e;border-radius:12px}
+footer{margin-top:25px;font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="aurora two"></div>
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div id="app">
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+ <div class="eyebrow">A SPECIAL SURPRISE MADE JUST FOR YOU</div>
+ <h1>Happy New Year</h1>
+ <h1>Habiba Api ❤️</h1>
+ <p style="margin-top:25px">A little journey filled with love, duas and beautiful surprises.</p>
+ <div class="countdown" id="countdown"></div>
+ <button onclick="nextPage()">OPEN YOUR SURPRISE ✨</button>
+ <p class="small">A special gift from your Big Brother ❤️</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+ <div class="eyebrow">PAGE 02 · OUR BOND</div>
+ <h2>One Year, Countless Memories 🌷</h2>
+ <div class="card">
+  <p>
+   Ek saal pehle shuru hone wali yeh bonding mere liye
+   bohot special ban gayi. Aap sirf meri bhabhi nahi,
+   meri best friend bhi hain.
+  </p>
+  <div class="timeline" style="margin-top:25px">
+   <div class="timeitem">
+    <b>🌸 A Beautiful Beginning</b>
+    <p>Ek nayi pehchaan aur ek khoobsurat rishta.</p>
+   </div>
+   <div class="timeitem">
+    <b>💗 A Special Friendship</b>
+    <p>Baatein, hasi mazaak aur choti choti memories.</p>
+   </div>
+   <div class="timeitem">
+    <b>✨ One Year Together</b>
+    <p>Ek saal ki bonding, aur bohot saari achi umeedein.</p>
+   </div>
+  </div>
+  <p><b>I really am lucky to have you! ❤️</b></p>
+ </div>
+ <p class="small">Some bonds become special without even trying.</p>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+ <div class="eyebrow">PAGE 03 · A SECRET MESSAGE</div>
+ <h2>A Letter For You 💌</h2>
+ <p>Tap the envelope to open your letter.</p>
+ <div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="flap"></div>
+  <div class="seal">❤️</div>
+  <div class="front"></div>
+ </div>
+ <div class="letter" id="letter">
+  <h2>Dear Habiba Api ❤️</h2>
+  <p>
+   Aap bohot achi hain. Aapka caring nature, aapki
+   baatein aur aapki hasi mere liye bohot special hain.
+   I really feel lucky to have you in my life.
+  </p>
+  <div class="poetry">
+   Har saal aapki zindagi mein khushiyan aayein,<br>
+   Har subah naye umeed ke phool khilaye,<br>
+   Na aaye kabhi udaasi aapke chehre par,<br>
+   Allah aapki har dua qubool farmaye. ❤️
+  </div>
+  <p>
+   Please kabhi sad mat hua karein.
+   Aap hamesha mujhe apna bhai aur dost samajh sakti hain.
+   Kuch bhi ho, I'm always available for you.
+  </p>
+  <p style="margin-top:20px"><b>Your Big Brother ❤️</b></p>
+ </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+ <div class="eyebrow">PAGE 04 · LITTLE COMPLIMENTS</div>
+ <h2>Things That Make You Special 💖</h2>
+ <div class="card">
+  <div class="compliment" id="compliment">
+   You are genuinely a wonderful person! 🌸
+  </div>
+  <button onclick="newCompliment()">ANOTHER COMPLIMENT ✨</button>
+ </div>
+ <p class="small">Because one compliment is never enough!</p>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+ <div class="eyebrow">PAGE 05 · A LITTLE GIFT</div>
+ <h2>Something Special For You 🎁</h2>
+ <p>Tap the gift box to reveal your surprise.</p>
+ <div style="margin:35px">
+  <div class="gift" id="gift" onclick="openGift()">🎁</div>
+ </div>
+ <div class="card" id="giftMessage">
+  <h2>Surprise! ❤️</h2>
+  <p>
+   Your gift is a thousand duas for your happiness,
+   good health, peace and success.
+   May Allah bless you in every possible way.
+  </p>
+  <p style="margin-top:15px">You deserve every beautiful thing in life! 🌷</p>
+ </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+ <div class="eyebrow">PAGE 06 · MY DUAS FOR YOU</div>
+ <h2>My New Year Wishes 🌙</h2>
+ <div class="card wishlist">
+  <p>🌸 May Allah give you a long, healthy and peaceful life.</p>
+  <p>💗 May your smile never fade.</p>
+  <p>✨ May all your good wishes come true.</p>
+  <p>🌷 May every difficulty become easy for you.</p>
+  <p>🕊️ May your heart always find peace.</p>
+  <p>🎀 May your family always stay happy and healthy.</p>
+  <p>🌟 May success follow you in every step.</p>
+  <p>❤️ May Allah protect you from every sadness.</p>
+  <p>🌹 May this year bring countless beautiful memories.</p>
+  <p>🤲 May every sincere dua of yours be accepted.</p>
+ </div>
+ <div class="poetry">
+  Naya saal aapke liye rehmat ban kar aaye,<br>
+  Har khushi aapke ghar ka raasta paaye,<br>
+  Allah rakhe aapko hamesha apni hifazat mein,<br>
+  Aapka har din khushiyon se sajta jaye. ❤️
+ </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+ <div class="eyebrow">PAGE 07 · THE FINAL SURPRISE</div>
+ <h1>2027 🎆</h1>
+ <h2>Happy New Year Habiba Api!</h2>
+ <div class="card">
+  <p>
+   Thank you for being an amazing bhabhi and a
+   wonderful best friend.
+  </p>
+  <p style="margin-top:15px">
+   I hope our bond stays beautiful, our memories
+   keep growing and your life stays full of happiness.
+  </p>
+  <h2 style="margin-top:25px">I Really Am Lucky To Have You ❤️</h2>
+  <p>
+   Lots of respect, love and duas.<br>
+   <b>Your Big Brother ❤️</b>
+  </p>
+ </div>
+ <button onclick="finalCelebration()">🎆 START FIREWORKS SHOW</button>
+ <footer>Made especially for Habiba Api · 2027</footer>
+</section>
+
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+ <button onclick="previousPage()">← PREVIOUS</button>
+ <span id="pageNumber">PAGE 1 / 7</span>
+ <button onclick="nextPage()">NEXT PAGE →</button>
+</div>
+
+<script>
+let current=1;
+const total=7;
+
+function showPage(n){
+ current=Math.max(1,Math.min(total,n));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("page"+current).classList.add("active");
+ document.getElementById("pageNumber").textContent="PAGE "+current+" / "+total;
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(current===7) fireworksShow();
+}
+function nextPage(){if(current<total)showPage(current+1)}
+function previousPage(){if(current>1)showPage(current-1)}
+
+// Countdown to 2027
+function countdown(){
+ const target=new Date("January 1, 2027 00:00:00").getTime();
+ const diff=target-Date.now();
+ if(diff<=0){
+  document.getElementById("countdown").textContent="🎉 HAPPY NEW YEAR 2027!";
+  return;
+ }
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ document.getElementById("countdown").textContent=
+ `${d} Days · ${h} Hours · ${m} Minutes · ${s} Seconds`;
+}
+countdown();setInterval(countdown,1000);
+
+// Envelope
+let letterOpened=false;
+function openLetter(){
+ if(letterOpened)return;
+ letterOpened=true;
+ document.getElementById("envelope").classList.add("open");
+ setTimeout(()=>{
+  document.getElementById("letter").style.display="block";
+  document.getElementById("letter").scrollIntoView({behavior:"smooth",block:"center"});
+  burst(innerWidth/2,innerHeight/2);
+ },650);
+}
+
+// Compliments
+const compliments=[
+ "You have a genuinely beautiful heart. ❤️",
+ "Your kindness makes people feel special. 🌷",
+ "Your smile brings happiness. 😊",
+ "You are an amazing bhabhi and best friend. 💗",
+ "Your caring nature is truly precious. ✨",
+ "You deserve all the happiness in the world. 🌸",
+ "You make ordinary moments memorable. 💖",
+ "You are one of a kind, Habiba Api! 🎀",
+ "Your presence makes life more beautiful. 🌹",
+ "Never forget how special you are! ❤️"
+];
+let ci=0;
+function newCompliment(){
+ const el=document.getElementById("compliment");
+ el.style.opacity=0;
+ setTimeout(()=>{
+  ci=(ci+1)%compliments.length;
+  el.textContent=compliments[ci];
+  el.style.opacity=1;
+ },300);
+}
+
+// Gift
+function openGift(){
+ const gift=document.getElementById("gift");
+ gift.textContent="💝";
+ gift.style.animation="none";
+ document.getElementById("giftMessage").style.display="block";
+ burst(innerWidth/2,innerHeight/2);
+}
+
+// Floating hearts and petals
+setInterval(()=>{
+ const el=document.createElement("div");
+ el.className="heart";
+ el.textContent=["❤️","💕","🌸","✨","🌹","💗"][Math.floor(Math.random()*6)];
+ el.style.left=Math.random()*100+"%";
+ el.style.fontSize=(17+Math.random()*20)+"px";
+ el.style.setProperty("--speed",(6+Math.random()*7)+"s");
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),14000);
+},450);
+
+// Stars canvas
+const stars=document.getElementById("stars");
+const sx=stars.getContext("2d");
+let starData=[];
+function resize(){
+ stars.width=innerWidth;stars.height=innerHeight;
+}
+resize();window.addEventListener("resize",resize);
+for(let i=0;i<100;i++){
+ starData.push({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,a:Math.random(),v:Math.random()*.025+.005});
+}
+function drawStars(){
+ sx.clearRect(0,0,stars.width,stars.height);
+ starData.forEach(s=>{
+  s.a+=s.v;
+  let alpha=.25+.7*Math.abs(Math.sin(s.a));
+  sx.fillStyle=`rgba(255,255,255,${alpha})`;
+  sx.beginPath();sx.arc(s.x*stars.width,s.y*stars.height,s.r,0,Math.PI*2);sx.fill();
+ });
+ requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Fireworks particles
+const fc=document.getElementById("fireworks");
+const fx=fc.getContext("2d");
+function sizeFireworks(){fc.width=innerWidth;fc.height=innerHeight}
+sizeFireworks();window.addEventListener("resize",sizeFireworks);
+let particles=[];
+function burst(x,y){
+ const colors=["#ff9ad5","#ffe38d","#bba0ff","#ffffff","#ff7f9f"];
+ for(let i=0;i<85;i++){
+  let a=Math.random()*Math.PI*2,sp=Math.random()*5+1;
+  particles.push({
+   x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+   life:75,color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+function animateFireworks(){
+ fx.clearRect(0,0,fc.width,fc.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+  fx.globalAlpha=p.life/75;fx.fillStyle=p.color;
+  fx.beginPath();fx.arc(p.x,p.y,2.5,0,Math.PI*2);fx.fill();
+ });
+ fx.globalAlpha=1;
+ requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+let showInterval=null;
+function fireworksShow(){
+ if(showInterval)return;
+ showInterval=setInterval(()=>{
+  burst(Math.random()*fc.width,Math.random()*fc.height*.65);
+ },850);
+}
+function finalCelebration(){
+ for(let i=0;i<9;i++){
+  setTimeout(()=>burst(
+   fc.width*(.1+Math.random()*.8),
+   fc.height*(.1+Math.random()*.5)
+  ),i*250);
+ }
+ fireworksShow();
+}
+</script>
+</body>
+</html>
